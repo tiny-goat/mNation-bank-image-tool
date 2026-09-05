@@ -34,8 +34,7 @@ Example of a Ready01 file from a Megapro MP-100N.
 <img width="1167" height="163" alt="ready01_crop" src="https://github.com/user-attachments/assets/9b3c5ab0-1ca0-4034-ab15-49944afbb3d2" />
 
 ## Dependencies
-PyQT5
-Pillow
+Python, PyQT5, Pillow
 
 
 
