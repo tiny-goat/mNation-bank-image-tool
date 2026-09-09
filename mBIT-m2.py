@@ -21,14 +21,14 @@ from PyQt5.QtGui import QPixmap, QImage, QIcon, QColor, QPainter, QFont
 from PyQt5.QtCore import Qt, QThread, pyqtSignal, QSize, QTimer, QRect
 from PIL import Image
 
-# splashies here
+# splash messages here
 SPLASH_MESSAGES = [
     "Heads Up: Use .PNG files with the lowest\ncompression level you can export!",
-    "Heads Up: Use .PNG files with a low bit-depth (less than 8)\nor click on 'Enable FS Dither' checkbox.",
-    "Heads Up: Have a Stock .BIN or .BNK! Pull one from your unit,\nand place it in a easy-to-find folder!",
+    "Heads Up: Please use .PNG files with a low bit-depth (less than 8)\nor click on 'Enable FS Dither' checkbox.",
+    "Heads Up: Have a Stock .BIN or .BNK! Pull one from your unit,\nand place it in an easy-to-find folder!",
     "Heads Up: Do you have the correct files by now?\nYou should probably check if you do, just to be safe.",
     "Heads Up: Make sure your Source and\nTarget Volume is the same!",
-    "Heads Up: If you see garbled images when you open a .bnk file,\n please ignore them!",
+    "Heads Up: If you see garbled images when you open a .BNK file,\n please ignore them!",
     "Heads Up: You can actually click on this text to\n cycle to another one, yup.",
     "Welcome!",
 ]
@@ -63,7 +63,8 @@ class InjectionWorker(QThread):
             img_w, img_h = img.size
             rgb_data = img.convert('RGB')
             
-            # the special sys indexes, some of the colors may become transparent when they shouldn't be, so this is a way to prevent that from happening
+            # special system index colors, some of the colors may become transparent when they shouldn't be,
+            # so this is a way to prevent that from happening
             protected_palette = list(palette)
             for poisonous_idx in [0, 1, 2, 7]:
                 protected_palette[poisonous_idx*3 : poisonous_idx*3+3] = [255, 0, 255]
@@ -89,20 +90,20 @@ class InjectionWorker(QThread):
                 src_r, src_g, src_b, src_a = img.getpixel((i % img_w, i // img_w))
                 
                 if src_a < 128:
-                    final_data.append(0x00) # because 00 is always transparent
+                    final_data.append(0x00) # find out that 00 is always transparent
                 elif src_r > 250 and src_g > 250 and src_b > 250:
-                    final_data.append(0xAF) # clip all solid whites to white to prevent color mismatches on the ESS
+                    final_data.append(0xAF) # clip all solid whites to known white (0xAF) to prevent color mismatch on actual hardware output
                 else:
                     val = raw_quantized[i]
                     if val in [0, 1, 2, 7]:
                         brightness = (src_r + src_g + src_b) / 3
-                        final_data.append(0x08 if brightness < 128 else 0xAF) # 08 is a known value to black, and AF is pure white
+                        final_data.append(0x08 if brightness < 128 else 0xAF) # 0x08 is a known value to black, and 0xAF is pure white
                     else:
                         final_data.append(val)
 
             self.progress.emit(80)
 
-            # step3, buffer inject
+            # step3, buffer injection
             offset = 0
             count = 0
             success = False
@@ -142,7 +143,7 @@ class InjectorWorkbench(QMainWindow):
     def __init__(self):
         super().__init__()
         self.apply_fusion()
-    # config, files n stuff
+    # configs, files n stuff
         base_path = os.path.dirname(os.path.abspath(sys.argv[0]))
         self.config_path = os.path.join(base_path, "setting.json")
     
@@ -152,7 +153,7 @@ class InjectorWorkbench(QMainWindow):
         self.last_png_dir = settings.get("prev_png_dir", "")
         self.last_bin_dir = settings.get("prev_bin_dir", "")
         
-        self.setWindowTitle("mBIT 26")
+        self.setWindowTitle("mNation BNK Image Tool")
         self.setGeometry(480,300,1000,400)
         
         self.target_index = None
@@ -160,7 +161,7 @@ class InjectorWorkbench(QMainWindow):
         self.png_path = ""
         self.current_bnk_data = None
         
-    # palette file goes here
+    # palette file goes here, in the future i may make the option of switchable palletes, if different ones exist, that is.
         self.palette_path = get_resource_path("palette_refresh.txt")
         icon_path = get_resource_path("icon.png")
         
@@ -169,7 +170,7 @@ class InjectorWorkbench(QMainWindow):
         
         self.dither_check.setChecked(settings.get("dither_enabled", False))
         
-    # configurations n stuff
+    # configs n stuff 2
         
     def load_config(self):
         defaults = {
@@ -196,7 +197,7 @@ class InjectorWorkbench(QMainWindow):
         with open(self.config_path, 'w') as f:
             json.dump(config, f, indent=4)
 
-    # aesthetic stuff
+    # these are just for aesthetics
     def apply_fusion(self):
             self.setStyleSheet("""
                 QMainWindow {
@@ -413,7 +414,7 @@ class InjectorWorkbench(QMainWindow):
         
         row_layout.addWidget(btn, 4)
 
-        # get buttons
+        # buttons for dumping the data to usable format, in this case .PNG and .BIN (mostly use for analysis, or raw transfer to other .BNK)
         extract_col = QVBoxLayout()
         btn_bin = QPushButton("raw .BIN")
         btn_bin.clicked.connect(lambda checked, i=idx, width=w, height=h, rb=raw_bytes: 
@@ -441,30 +442,30 @@ class InjectorWorkbench(QMainWindow):
 
         try:
             if mode == 'bin':
-                # Write raw pixel indices (with 4-byte header)
+                # write raw pixel indices (with 4-byte header)
                 with open(path, 'wb') as f:
                     header = struct.pack('<HH', w, h)
                     f.write(header + raw_bytes)
             else:
-                # Convert raw indices to PNG using the palette
+                # convert raw indices to PNG using the palette
                 pal = self.get_pal_list()
                 img = Image.frombytes('P', (w, h), raw_bytes)
                 img.putpalette(pal)
                 
-                # Apply the transparency logic used in the preview
+                # apply the transparency system used in the preview
                 rgba = img.convert("RGBA")
                 raw_rgba = list(rgba.getdata())
                 clean = [(0,0,0,0) if raw_bytes[i] == 0 else raw_rgba[i] for i in range(len(raw_bytes))]
                 rgba.putdata(clean)
                 rgba.save(path)
 
-            QMessageBox.information(self, "Success", f"Extracted to:\n{path}")
+            QMessageBox.information(self, "Success!", f"Extracted to:\n{path}")
         except Exception as e:
             QMessageBox.critical(self, "Extract Error", str(e))
 
     def select_slot(self, idx, w, h, qimg, hex_offset):
         self.target_index = idx
-        # for validation the size
+        # for validating the size
         self.target_w = w
         self.target_h = h
         
@@ -472,7 +473,7 @@ class InjectorWorkbench(QMainWindow):
         pix = QPixmap.fromImage(qimg)
         self.original_preview.setPixmap(pix.scaled(250, 250, Qt.KeepAspectRatio, Qt.SmoothTransformation))
         
-        # preview detail
+        # preview details
         self.slot_info_label.setText(f"Image Size: {w}x{h}\nHex Location: {hex_offset}")
         
         self.status_label.setText(f"Selected: Image {idx}\nSize Required: {w}x{h}")
@@ -611,7 +612,7 @@ class InjectorWorkbench(QMainWindow):
 
 if __name__ == "__main__":
     
-    myappid = 'JSound.mBIT26.Mylkia.v36'
+    myappid = 'tiny.mBIT26.goatz.v46'
     ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(myappid)
 
     app = QApplication(sys.argv)
@@ -635,7 +636,7 @@ if __name__ == "__main__":
     painter.setFont(version_font)
     painter.setPen(QColor("#0099cc"))
     version_rect = QRect(0, splash_pix.height()-40, splash_pix.width()-20, 30)
-    painter.drawText(version_rect, Qt.AlignRight, "Version 26.1.0 | 2026 JSound")
+    painter.drawText(version_rect, Qt.AlignRight, "Version 26.1.0 | 2026 tinygoat")
     
     painter.end() 
     
