@@ -13,6 +13,7 @@ Note: If it doesnt open, please check if you have the required libraries like Py
 ### Step 2: Click on the "Open .BNK/.BIN" button, and pick a file, i will pick this one for example, and click on open:
 
 <img width="104" height="114" alt="step2" src="https://github.com/user-attachments/assets/3d9576ee-2cb2-49e1-b3cd-b369eaac0e7f" />
+
 Note: You can open an MNation .BNK file, which contains multiple images inside one file, or a .BIN file, which only contains one image. 
 
 ### Step 3: Now you should see the parsed images as how they would normally appear in the original ESS output hardware!
