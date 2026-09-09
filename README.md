@@ -19,17 +19,18 @@ Note: You can open an MNation .BNK file, which contains multiple images inside o
 ### Step 3: Now you should see the parsed images as how they would normally appear in the original ESS output hardware!
 
 <img width="1001" height="548" alt="step3" src="https://github.com/user-attachments/assets/96bae738-a187-428f-8ab6-b1412eb7ca05" />
-Note: If you see garbled images, especially in a .BNK, please ignore them! MNation .BNK files contain more than just images, and unfortunately this script can trip up and have false positives.
+Note: If you see garbled images, especially in a .BNK, please ignore them! MNation .BNK files contain more than just images, and unfortunately this script can trip up since the file is so packed together with other contents and have false positives.
 
 ## How does it work?
-Thankfully, mNation pretty much gave away *some* details of how this proprietary image works to make this easier for us, thanks to them leaving these files unencrypted, but we do need to do some more digging, and it lies on one specific file. The Ready01.bin file.
+Thankfully, mNation pretty much gave away *some* details of how this proprietary image works to make this easier for us, thanks to them leaving these files unencrypted (very nice). 
+BUT we do need to do some more digging, and it lies on one specific file. The Ready01.bin file.
 
 If you drag and drop one of these files on a hex editor, you'll see that these files always have a 4-byte header, which determines the width and height of the image.
-And the next bytes of data are the actual image data, which is indexed, meaning we need to find the palette that the ESS unit uses in order to make up any of the details. If you try and open this file, lets say BinWalk's "Byte Map" feature, you'll be able to see what the contents of Ready01 looks like, but in black-n-white, thats no fun isnt it?
+And the next bytes of data are the actual image data, which is indexed, meaning we need to find the palette that the ESS unit uses in order to make up any of the details. If you try and open this file, lets say using GIMP's "Raw Data" feature, you'll be able to see what the contents of Ready01 looks like, but in black-n-white, thats no fun isnt it?
 
-After discovering the palette data, we can begin parsing, starting by first calculating the size of the image using aforementioned 4-byte header, then matching the indexes to their respective colors on the palettle, and finally, we can then convert it to a .PNG thanks to the PIL (pillow) library.
+After discovering the palette data, we can begin parsing, starting by first calculating the size of the image using aforementioned 4-byte header, then matching the indexes to their respective colors on the palette, and finally, we can then convert it to a .PNG thanks to the PIL (pillow) library.
 
-For replacing images (and making your own skins) this process works in reverse.
+For replacing images (and making your own skins, thats another story) this process works in reverse.
 
 ### Ready01.bin
 Ready01.bin is a file found in the disc of an mNation ESS karaoke player, as mentioned, a proprietary image file, its only purpose is to display a brand logo on the attract loop.
