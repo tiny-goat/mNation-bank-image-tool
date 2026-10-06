@@ -30,6 +30,7 @@ SPLASH_MESSAGES = [
     "Heads Up: Make sure your Source and\nTarget Volume is the same!",
     "Heads Up: If you see garbled images when you open a .BNK file,\n please ignore them!",
     "Heads Up: You can actually click on this text to\n cycle to another one, yup.",
+    "This software is not for sale. If you paid for this software, you have been scammed and must\n demand your money back immediately.",
     "Welcome!",
 ]
 
