@@ -41,8 +41,6 @@ Example of a Ready01 file from a Megapro MP-100N, a unit manufactured by MNation
 ## Dependencies
 Python, PyQT5, Pillow
 
-
-
-
-
-
+## Disclaimer
+### Some parts of the code have had assistance with GitHub Copilot, some oddities may crop up.
+### I am not responsible to any damage, or crashes inflicted by the end-user on their target device.
