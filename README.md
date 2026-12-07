@@ -34,7 +34,7 @@ And the next bytes of data are the actual image data, which is indexed, meaning 
 
 thats no fun isnt it?
 
-After discovering the palette data, we can finally begin parsing, starting by first calculating the size of the image using aforementioned 4-byte header, then matching the indexes to their respective colors on the palette, and finally, we can then convert it to a .PNG through the PIL (pillow) library.
+After discovering the palette data, we can finally begin parsing, starting by first calculating the size of the image using aforementioned 4-byte header, then matching the indexes to their respective colors on the palette through the palette.txt file, and finally, we can then convert it to a .PNG through the PIL (pillow) library.
 
 For replacing images (and making your own skins, thats another story) this process works in reverse.
 
