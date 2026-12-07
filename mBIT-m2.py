@@ -144,6 +144,7 @@ class InjectorWorkbench(QMainWindow):
     def __init__(self):
         super().__init__()
         self.apply_fusion()
+
     # configs, files n stuff
         base_path = os.path.dirname(os.path.abspath(sys.argv[0]))
         self.config_path = os.path.join(base_path, "setting.json")
@@ -154,7 +155,7 @@ class InjectorWorkbench(QMainWindow):
         self.last_png_dir = settings.get("prev_png_dir", "")
         self.last_bin_dir = settings.get("prev_bin_dir", "")
         
-        self.setWindowTitle("mNation BNK Image Tool")
+        self.setWindowTitle("tiny's mNation BNK Image Tool")
         self.setGeometry(480,300,1000,400)
         
         self.target_index = None
@@ -171,8 +172,7 @@ class InjectorWorkbench(QMainWindow):
         
         self.dither_check.setChecked(settings.get("dither_enabled", False))
         
-    # configs n stuff 2
-        
+    # configs n stuff 2        
     def load_config(self):
         defaults = {
             "prev_bnk_dir": "",
@@ -321,7 +321,7 @@ class InjectorWorkbench(QMainWindow):
 
         right_panel.addWidget(self.dither_check)
         
-        self.inject_btn = QPushButton("Inject!")
+        self.inject_btn = QPushButton("Inject")
         self.inject_btn.setEnabled(False)
         self.inject_btn.setStyleSheet("background-color: #1077CF; color: white; border-radius: 2px; font-weight: bold; height: 35px;")
         self.inject_btn.clicked.connect(self.run_injection)
@@ -611,6 +611,7 @@ class InjectorWorkbench(QMainWindow):
         self.save_config()
         event.accept()
 
+## appinfo
 if __name__ == "__main__":
     
     myappid = 'tiny.mBIT26.goatz.v46'
