@@ -45,7 +45,7 @@ Example of a Ready01 file from a Megapro MP-100N, a unit manufactured by MNation
 <img width="360" height="50" src=screenshots/ready.png/>
 
 ## <span id="libs">Dependencies</span>
-Python, PyQT5, Pillow
+Python, PyQT5, Pillow, Palette file (included in the repo)
 
 ## Disclaimer
 <h3>Some parts of the code have had assistance with GitHub Copilot, some oddities may crop up.
