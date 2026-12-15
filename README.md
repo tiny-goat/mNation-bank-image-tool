@@ -1,5 +1,5 @@
 # mNation-bank-image-tool
-A open-source GUI tool based on Python and PyQT5 to parse and replace image files off of proprietary mNation ESS bank files.
+An Open-source GUI tool based on Python and PyQT5 to parse and replace image files off of proprietary mNation ESS bank files.
 
 ## How do i use it?
 
@@ -21,7 +21,9 @@ Note: You can open an MNation .BNK file, which contains multiple images inside o
 
 <img width="720" height="415" src=screenshots/3.png/>
 
-Note: If you see garbled images, especially in a .BNK, please ignore them! MNation .BNK files contain more than just images, and unfortunately this script can trip up since the file is so packed together with other contents and have false positives.
+Note: If you see garbled images, especially in a .BNK, please ignore them! MNation .BNK files contain more than just images, and unfortunately this script can trip up since the file is so packed together with other contents (bitmap font data, song/artist titles, etc...) and thus, this tool can and will have false positives.
+
+Another Note: If there are no images visible/blank, or have no color when viewed (black and white), please re-grab another copy of the palette.txt file from this repo. Running this tool without the presence of a palette.txt results in the issue of the images not appearing or lacking color.
 
 ## How does it work?
 Thankfully, mNation pretty much gave away *some* details of how this proprietary image works to make this easier for us, thanks to them leaving these files unencrypted (very nice). 
